@@ -1,8 +1,8 @@
 # Configuration
 
 The server is configured with environment variables. Defaults are in
-[`server/src/config.rs`](https://github.com/RikoDEV/unoMail/blob/8456dad722ba117ffa1957891e348d5413609944/server/src/config.rs), and
-[`docker-compose.yml`](https://github.com/RikoDEV/unoMail/blob/8456dad722ba117ffa1957891e348d5413609944/docker-compose.yml) lists the common ones. Some settings can also
+[`server/src/config.rs`](https://github.com/RikoDEV/unoMail/blob/e36ad8c0350cba4edea77d65a828a85b8727c848/server/src/config.rs), and
+[`docker-compose.yml`](https://github.com/RikoDEV/unoMail/blob/e36ad8c0350cba4edea77d65a828a85b8727c848/docker-compose.yml) lists the common ones. Some settings can also
 be changed at runtime, see [Runtime settings](#runtime-settings).
 
 ## Basics

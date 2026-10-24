@@ -1,6 +1,6 @@
 # Deployment and upgrades
 
-See the [quick start](https://github.com/RikoDEV/unoMail/blob/8456dad722ba117ffa1957891e348d5413609944/README.md#quick-start) to run the container.
+See the [quick start](https://github.com/RikoDEV/unoMail/blob/e36ad8c0350cba4edea77d65a828a85b8727c848/README.md#quick-start) to run the container.
 
 ## Requirements
 

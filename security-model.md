@@ -1,6 +1,6 @@
 # Security model
 
-Threat model and review record: [SECURITY.md](https://github.com/RikoDEV/unoMail/blob/8456dad722ba117ffa1957891e348d5413609944/SECURITY.md).
+Threat model and review record: [SECURITY.md](https://github.com/RikoDEV/unoMail/blob/e36ad8c0350cba4edea77d65a828a85b8727c848/SECURITY.md).
 
 ## Authentication
 
