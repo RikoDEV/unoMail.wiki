@@ -45,7 +45,7 @@ cd server; cargo run
 
 ## CI
 
-[`ci.yml`](https://github.com/RikoDEV/unoMail/blob/a358b5ed4008ac88f729afeb7557b5a7e51bf47b/.github/workflows/ci.yml) runs on pull requests and on pushes to `main`. Only
+[`ci.yml`](https://github.com/RikoDEV/unoMail/blob/c01975808e0bb8d06f26daa6ba8481eb882efa11/.github/workflows/ci.yml) runs on pull requests and on pushes to `main`. Only
 the jobs for the changed parts run.
 
 | Job | Runs |
@@ -56,12 +56,13 @@ the jobs for the changed parts run.
 | `audit` | `./audit.sh`, also weekly |
 | `published-image` | Weekly Trivy scan of the latest image |
 
-[`release.yml`](https://github.com/RikoDEV/unoMail/blob/a358b5ed4008ac88f729afeb7557b5a7e51bf47b/.github/workflows/release.yml) builds binaries and images for `v*` tags.
+[`release.yml`](https://github.com/RikoDEV/unoMail/blob/c01975808e0bb8d06f26daa6ba8481eb882efa11/.github/workflows/release.yml) builds binaries and images for `v*` tags.
 
 ## Dependencies
 
-[Renovate](https://docs.renovatebot.com/) opens update PRs on Mondays
-([config](https://github.com/RikoDEV/unoMail/blob/a358b5ed4008ac88f729afeb7557b5a7e51bf47b/.github/renovate.json)). Minor and patch updates are grouped per project.
+[Renovate](https://docs.renovatebot.com/) runs as a weekly workflow
+([`renovate.yml`](https://github.com/RikoDEV/unoMail/blob/c01975808e0bb8d06f26daa6ba8481eb882efa11/.github/workflows/renovate.yml), [config](https://github.com/RikoDEV/unoMail/blob/c01975808e0bb8d06f26daa6ba8481eb882efa11/.github/renovate.json))
+and opens update PRs. It needs a `RENOVATE_TOKEN` secret. Minor and patch updates are grouped per project.
 RustCrypto crates are held back on purpose; the config explains why.
 
 Advisories ignored by `./audit.sh` are justified in `server/.cargo/audit.toml`.
