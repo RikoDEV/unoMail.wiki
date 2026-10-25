@@ -1,8 +1,8 @@
 # Configuration
 
 The server is configured with environment variables. Defaults are in
-[`server/src/config.rs`](https://github.com/RikoDEV/unoMail/blob/e36ad8c0350cba4edea77d65a828a85b8727c848/server/src/config.rs), and
-[`docker-compose.yml`](https://github.com/RikoDEV/unoMail/blob/e36ad8c0350cba4edea77d65a828a85b8727c848/docker-compose.yml) lists the common ones. Some settings can also
+[`server/src/config.rs`](https://github.com/RikoDEV/unoMail/blob/96f14593a3b756ad940d0859ea5b23e752389589/server/src/config.rs), and
+[`docker-compose.yml`](https://github.com/RikoDEV/unoMail/blob/96f14593a3b756ad940d0859ea5b23e752389589/docker-compose.yml) lists the common ones. Some settings can also
 be changed at runtime, see [Runtime settings](#runtime-settings).
 
 ## Basics
@@ -38,6 +38,7 @@ be changed at runtime, see [Runtime settings](#runtime-settings).
 | `UNOMAIL_TRUSTED_PROXIES` | – | CIDRs whose `X-Forwarded-For` is trusted |
 | `UNOMAIL_TRUSTED_NETWORKS` | – | CIDRs of relays that skip sender checks and may read `/metrics` |
 | `UNOMAIL_ALLOW_PRIVATE_DESTINATIONS` | `false` | Allow private addresses for outbound HTTP and SMTP (testing only) |
+| `UNOMAIL_PACKAGES_ALLOW_LOCAL` | `false` | Allow installing packages from local `file://` repositories (testing only) |
 
 > [!WARNING]
 > Don't add Docker or NAT networks to `UNOMAIL_TRUSTED_NETWORKS`: every client would appear

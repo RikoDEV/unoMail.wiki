@@ -15,6 +15,9 @@
 | Guide | Contents |
 | --- | --- |
 | [Web client](web-client) | Mail, calendar, contacts and settings |
+| [Plug-ins and themes](plugins) | Installing, configuring and securing packages |
+| [Writing plug-ins](plugin-development) | Developer reference: manifest, SDK, server ABI |
+| [Writing themes](theme-development) | Theme tokens, images and parts |
 | [Mail programs](mail-programs) | IMAP, SMTP, JMAP, CalDAV and CardDAV setup |
 
 ## Build on it
@@ -24,5 +27,5 @@
 | [API and command line](api) | Masked-address API and server commands |
 | [Development](development) | Tests, local setup, CI and dependencies |
 
-New here? Start with the [quick start](https://github.com/RikoDEV/unoMail/blob/e36ad8c0350cba4edea77d65a828a85b8727c848/README.md#quick-start), then
+New here? Start with the [quick start](https://github.com/RikoDEV/unoMail/blob/96f14593a3b756ad940d0859ea5b23e752389589/README.md#quick-start), then
 [deployment](deployment).
