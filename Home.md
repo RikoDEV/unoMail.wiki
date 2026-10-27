@@ -27,5 +27,5 @@
 | [API and command line](api) | Masked-address API and server commands |
 | [Development](development) | Tests, local setup, CI and dependencies |
 
-New here? Start with the [quick start](https://github.com/RikoDEV/unoMail/blob/6753fbef629cf80c8e9752ac00d6336a95bb6d90/README.md#quick-start), then
+New here? Start with the [quick start](https://github.com/RikoDEV/unoMail/blob/823e2367ee78d4f892dde6baf3081d31ea80c486/README.md#quick-start), then
 [deployment](deployment).

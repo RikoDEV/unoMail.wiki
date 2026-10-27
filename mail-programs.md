@@ -14,6 +14,15 @@
 User name: the full e-mail address. Password: the account password, or an
 [app password](#two-step-sign-in) when two-step sign-in is on.
 
+### Thunderbird for Android by QR code
+
+**Settings → Security → Thunderbird on your phone** shows a QR code in Thunderbird's
+[export format](https://github.com/thunderbird/thunderbird-android/blob/main/feature/migration/qrcode/qr-code-format.md).
+In Thunderbird for Android choose **Import settings → Scan QR code**: the account is added with
+IMAP (993, TLS) and SMTP (465, TLS). The code carries the account password, after it is
+confirmed, or, with two-step sign-in on, a new app password with mail access (from the dialog
+that shows it). The code is drawn in the browser and never stored; anyone who sees it can sign in.
+
 ## Signing in
 
 ### Passkeys
@@ -39,7 +48,7 @@ IMAP4rev1 and IMAP4rev2. Extensions: `IDLE`, `MOVE`, `UIDPLUS`, `CONDSTORE`, `QR
 
 Extensions: `DSN`, `CHUNKING`, `SIZE`, `8BITMIME`, `SMTPUTF8`, `PIPELINING`, `REQUIRETLS`.
 
-- Outbound STARTTLS is opportunistic unless DANE, MTA-STS or `UNOMAIL_OUTBOUND_REQUIRE_TLS` requires it.
+- Outbound STARTTLS is opportunistic unless DANE, MTA-STS or the *Require verified TLS for outgoing mail* server setting requires it.
 - `REQUIRETLS` messages bounce if no verified TLS path exists.
 - `TLS-Required: No` delivers even when the receiver's TLS policy fails.
 - Mail forwarded through an alias is ARC-sealed.
