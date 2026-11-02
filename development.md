@@ -1,11 +1,13 @@
 # Development
 
-Requirements: Rust (stable), Node 24 with pnpm, Docker.
+Requirements: Rust (stable), Node 26 with pnpm, Docker. On Windows, also CMake and NASM (for aws-lc-rs, the DKIM crypto backend).
 
 ## Tests
 
 ```sh
 cd server && cargo test && cargo clippy --all-targets -- -D warnings
+cd server && cargo test --test it smtp::   # one file of tests/it
+cd server && cargo nextest run             # as CI does: faster, each test in its own process (no doctests)
 cd web && pnpm install && pnpm run typecheck && pnpm test && pnpm run build
 cd e2e && pnpm install && pnpm exec playwright install chromium && pnpm test
 ./audit.sh
@@ -14,8 +16,8 @@ cd e2e && pnpm install && pnpm exec playwright install chromium && pnpm test
 Live tests (need Docker; see each file's header):
 
 ```sh
-cd server && cargo test --test acme_live -- --ignored
-cd server && cargo test --test ldap_live -- --ignored
+cd server && cargo test --test it acme_live:: -- --ignored
+cd server && cargo test --test it ldap_live:: -- --ignored
 ```
 
 ## Local server with hot reload
@@ -45,7 +47,7 @@ cd server; cargo run
 
 ## CI
 
-[`ci.yml`](https://github.com/RikoDEV/unoMail/blob/77a4bf341f5d401e70a0613935c9503cf7b6ee7b/.github/workflows/ci.yml) runs on pull requests and on pushes to `main`. Only
+[`ci.yml`](https://github.com/RikoDEV/unoMail/blob/c9f5b61f1a7b88c774d3c4cd73a6ef4e382f385a/.github/workflows/ci.yml) runs on pull requests and on pushes to `main`. Only
 the jobs for the changed parts run.
 
 | Job | Runs |
@@ -56,12 +58,12 @@ the jobs for the changed parts run.
 | `audit` | `./audit.sh`, also weekly |
 | `published-image` | Weekly Trivy scan of the latest image |
 
-[`release.yml`](https://github.com/RikoDEV/unoMail/blob/77a4bf341f5d401e70a0613935c9503cf7b6ee7b/.github/workflows/release.yml) builds binaries and images for `v*` tags.
+[`release.yml`](https://github.com/RikoDEV/unoMail/blob/c9f5b61f1a7b88c774d3c4cd73a6ef4e382f385a/.github/workflows/release.yml) builds binaries and images for `v*` tags.
 
 ## Dependencies
 
 [Renovate](https://docs.renovatebot.com/) runs as a weekly workflow
-([`renovate.yml`](https://github.com/RikoDEV/unoMail/blob/77a4bf341f5d401e70a0613935c9503cf7b6ee7b/.github/workflows/renovate.yml), [config](https://github.com/RikoDEV/unoMail/blob/77a4bf341f5d401e70a0613935c9503cf7b6ee7b/.github/renovate.json))
+([`renovate.yml`](https://github.com/RikoDEV/unoMail/blob/c9f5b61f1a7b88c774d3c4cd73a6ef4e382f385a/.github/workflows/renovate.yml), [config](https://github.com/RikoDEV/unoMail/blob/c9f5b61f1a7b88c774d3c4cd73a6ef4e382f385a/.github/renovate.json))
 and opens update PRs. It needs a `RENOVATE_TOKEN` secret. Minor and patch updates are grouped per project.
 RustCrypto crates are held back on purpose; the config explains why.
 

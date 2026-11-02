@@ -3,7 +3,7 @@
 A theme is a package of design tokens, images and per-part styles. It contains no code: the
 web client turns the tokens into its Material 3 theme. Installing themes is described in
 [Plug-ins and themes](plugins). The complete example is
-[`examples/themes/solarized`](https://github.com/RikoDEV/unoMail/blob/77a4bf341f5d401e70a0613935c9503cf7b6ee7b/docs/examples/themes/solarized).
+[`examples/themes/solarized`](https://github.com/RikoDEV/unoMail/blob/c9f5b61f1a7b88c774d3c4cd73a6ef4e382f385a/docs/examples/themes/solarized).
 
 ## Layout
 

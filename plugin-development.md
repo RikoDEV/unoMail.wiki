@@ -559,7 +559,7 @@ pub extern "C" fn handle(ptr: i32, len: i32) -> i64 {
 ```
 
 A module written directly in WebAssembly text, with no build step, is in
-[`examples/plugins/subject-tagger/server.wat`](https://github.com/RikoDEV/unoMail/blob/77a4bf341f5d401e70a0613935c9503cf7b6ee7b/docs/examples/plugins/subject-tagger/server.wat).
+[`examples/plugins/subject-tagger/server.wat`](https://github.com/RikoDEV/unoMail/blob/c9f5b61f1a7b88c774d3c4cd73a6ef4e382f385a/docs/examples/plugins/subject-tagger/server.wat).
 
 ### Events
 
@@ -772,7 +772,7 @@ The pieces a cloud storage plug-in usually needs, and where they come from:
 Moving files in the browser is the fastest way, but the cloud must accept cross-origin
 requests from `Origin: null`. When it doesn't, do the transfer on the server.
 
-[`examples/plugins/cloud-files`](https://github.com/RikoDEV/unoMail/blob/77a4bf341f5d401e70a0613935c9503cf7b6ee7b/docs/examples/plugins/cloud-files) is a complete WebDAV
+[`examples/plugins/cloud-files`](https://github.com/RikoDEV/unoMail/blob/c9f5b61f1a7b88c774d3c4cd73a6ef4e382f385a/docs/examples/plugins/cloud-files) is a complete WebDAV
 integration (Nextcloud, ownCloud and others). It saves a message's attachments to a folder
 and attaches files from a panel in the composer.
 
