@@ -1,8 +1,8 @@
 # Configuration
 
 The server is configured with environment variables. Defaults are in
-[`server/src/config.rs`](https://github.com/RikoDEV/unoMail/blob/823e2367ee78d4f892dde6baf3081d31ea80c486/server/src/config.rs), and
-[`docker-compose.yml`](https://github.com/RikoDEV/unoMail/blob/823e2367ee78d4f892dde6baf3081d31ea80c486/docker-compose.yml) lists the common ones. Some settings can also
+[`server/src/config.rs`](https://github.com/RikoDEV/unoMail/blob/77a4bf341f5d401e70a0613935c9503cf7b6ee7b/server/src/config.rs), and
+[`docker-compose.yml`](https://github.com/RikoDEV/unoMail/blob/77a4bf341f5d401e70a0613935c9503cf7b6ee7b/docker-compose.yml) lists the common ones. Some settings can also
 be changed at runtime, see [Runtime settings](#runtime-settings).
 
 ## Basics
@@ -133,9 +133,9 @@ Set by the image or used in tests.
 
 ## Runtime settings
 
-**Administration → Server settings** overrides the environment for greylisting, limits,
-blocklists, TLS policy, MTA-STS, DANE, reports and Trash/Junk retention (default 30 days).
-It also has settings with no variable:
+**Administration → Server settings** holds greylisting, limits, blocklists, TLS policy, MTA-STS,
+DANE, reports and Trash/Junk retention (default 30 days). These have no variable (see above for
+the old ones). It also has:
 
 | Section | Settings |
 | --- | --- |
