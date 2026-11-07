@@ -47,7 +47,7 @@ cd server; cargo run
 
 ## CI
 
-[`ci.yml`](https://github.com/RikoDEV/unoMail/blob/c9f5b61f1a7b88c774d3c4cd73a6ef4e382f385a/.github/workflows/ci.yml) runs on pull requests and on pushes to `main`. Only
+[`ci.yml`](https://github.com/RikoDEV/unoMail/blob/088b52fbbe3cfaea24561a9c5a941b7654f8f47e/.github/workflows/ci.yml) runs on pull requests and on pushes to `main`. Only
 the jobs for the changed parts run.
 
 | Job | Runs |
@@ -58,12 +58,30 @@ the jobs for the changed parts run.
 | `audit` | `./audit.sh`, also weekly |
 | `published-image` | Weekly Trivy scan of the latest image |
 
-[`release.yml`](https://github.com/RikoDEV/unoMail/blob/c9f5b61f1a7b88c774d3c4cd73a6ef4e382f385a/.github/workflows/release.yml) builds binaries and images for `v*` tags.
+[`release.yml`](https://github.com/RikoDEV/unoMail/blob/088b52fbbe3cfaea24561a9c5a941b7654f8f47e/.github/workflows/release.yml) builds binaries and images for `v*` tags.
+
+### Releasing
+
+Releases are signed, annotated tags of a commit whose CI run on `main` passed:
+
+```sh
+git tag -s v1.2.0 -m "unoMail 1.2.0"   # or -a with gpg.format=ssh and an SSH signing key
+git push origin v1.2.0
+```
+
+The release workflow warns when a tag is not a verified annotated tag. Repository settings
+that go with it (Settings → Rules, for `main` and `v*` tags):
+
+- `main`: no force pushes or deletion, pull requests with a review from code owners
+  ([`CODEOWNERS`](https://github.com/RikoDEV/unoMail/blob/088b52fbbe3cfaea24561a9c5a941b7654f8f47e/.github/CODEOWNERS) covers CI, the Dockerfile and the dependency
+  configuration), required status checks from `ci.yml`.
+- `v*` tags: only maintainers may create, update or delete them.
+- Actions: workflow permissions read-only by default; fork pull requests need approval to run.
 
 ## Dependencies
 
 [Renovate](https://docs.renovatebot.com/) runs as a weekly workflow
-([`renovate.yml`](https://github.com/RikoDEV/unoMail/blob/c9f5b61f1a7b88c774d3c4cd73a6ef4e382f385a/.github/workflows/renovate.yml), [config](https://github.com/RikoDEV/unoMail/blob/c9f5b61f1a7b88c774d3c4cd73a6ef4e382f385a/.github/renovate.json))
+([`renovate.yml`](https://github.com/RikoDEV/unoMail/blob/088b52fbbe3cfaea24561a9c5a941b7654f8f47e/.github/workflows/renovate.yml), [config](https://github.com/RikoDEV/unoMail/blob/088b52fbbe3cfaea24561a9c5a941b7654f8f47e/.github/renovate.json))
 and opens update PRs. It needs a `RENOVATE_TOKEN` secret. Minor and patch updates are grouped per project.
 RustCrypto crates are held back on purpose; the config explains why.
 

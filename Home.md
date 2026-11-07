@@ -8,6 +8,7 @@
 | [Configuration](configuration) | Environment variables and runtime settings |
 | [Administration](administration) | Dashboard, spam, backups, integrations, lists, AI models |
 | [Security model](security-model) | Authentication, sessions, encryption, transport |
+| [Threat model](threat-model) | Assets, trust boundaries, residual risks, production checklist, incident response |
 | [Known limitations](limitations) | What isn't supported |
 
 ## Use it
@@ -27,5 +28,5 @@
 | [API and command line](api) | Masked-address API and server commands |
 | [Development](development) | Tests, local setup, CI and dependencies |
 
-New here? Start with the [quick start](https://github.com/RikoDEV/unoMail/blob/c9f5b61f1a7b88c774d3c4cd73a6ef4e382f385a/README.md#quick-start), then
+New here? Start with the [quick start](https://github.com/RikoDEV/unoMail/blob/088b52fbbe3cfaea24561a9c5a941b7654f8f47e/README.md#quick-start), then
 [deployment](deployment).

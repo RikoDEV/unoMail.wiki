@@ -1,8 +1,8 @@
 # Configuration
 
 The server is configured with environment variables. Defaults are in
-[`server/src/config.rs`](https://github.com/RikoDEV/unoMail/blob/c9f5b61f1a7b88c774d3c4cd73a6ef4e382f385a/server/src/config.rs), and
-[`docker-compose.yml`](https://github.com/RikoDEV/unoMail/blob/c9f5b61f1a7b88c774d3c4cd73a6ef4e382f385a/docker-compose.yml) lists the common ones. Some settings can also
+[`server/src/config.rs`](https://github.com/RikoDEV/unoMail/blob/088b52fbbe3cfaea24561a9c5a941b7654f8f47e/server/src/config.rs), and
+[`docker-compose.yml`](https://github.com/RikoDEV/unoMail/blob/088b52fbbe3cfaea24561a9c5a941b7654f8f47e/docker-compose.yml) lists the common ones. Some settings can also
 be changed at runtime, see [Runtime settings](#runtime-settings).
 
 ## Basics
@@ -35,7 +35,7 @@ be changed at runtime, see [Runtime settings](#runtime-settings).
 | `UNOMAIL_PUBLIC_HTTPS_PORT` | HTTPS port | External HTTPS port, if remapped |
 | `UNOMAIL_HTTP_REDIRECT` | `true` | Redirect HTTP to HTTPS |
 | `UNOMAIL_COOKIE_SECURE` | `true` | `false` only for local development |
-| `UNOMAIL_TRUSTED_PROXIES` | – | CIDRs whose `X-Forwarded-For` is trusted |
+| `UNOMAIL_TRUSTED_PROXIES` | – | CIDRs whose `X-Forwarded-For` is trusted. Behind a reverse proxy, list it here (also when it runs on the same host): otherwise every client counts as the proxy |
 | `UNOMAIL_TRUSTED_NETWORKS` | – | CIDRs of relays that skip sender checks and may read `/metrics` |
 | `UNOMAIL_ALLOW_PRIVATE_DESTINATIONS` | `false` | Allow private addresses for outbound HTTP and SMTP (testing only) |
 | `UNOMAIL_PACKAGES_ALLOW_LOCAL` | `false` | Allow installing packages from local `file://` repositories (testing only) |
@@ -114,7 +114,7 @@ variable afterwards.
 
 | Variable | Default | Description |
 | --- | --- | --- |
-| `UNOMAIL_METRICS_TOKEN` | – | Bearer token for `/metrics` |
+| `UNOMAIL_METRICS_TOKEN` | – | Bearer token for `/metrics`. Without one, only loopback and `UNOMAIL_TRUSTED_NETWORKS` may scrape, and not through a proxy that `UNOMAIL_TRUSTED_PROXIES` does not list |
 | `UNOMAIL_OTLP_ENDPOINT` | – | OTLP/HTTP collector, e.g. `http://otel-collector:4318` |
 | `UNOMAIL_OTLP_HEADERS` | – | `key=value,...` |
 | `UNOMAIL_OTLP_SERVICE_NAME` | `unomail` | Span `service.name` |
@@ -140,8 +140,15 @@ the old ones). It also has:
 | Section | Settings |
 | --- | --- |
 | Spam and reputation | Inbound/outbound checks, `[SPAM]` subject tag, quarantine of bad-karma senders |
+| Link safety | Phishing domain list (on; [Phishing Army](https://phishing.army/) by default, refreshed every 6 hours, 6 filter points, warnings in the web client, exceptions); removal of tracking parameters from links (on; the [clean-url](https://github.com/laststance/clean-url) parameter list, `utm_` prefix, exempt domains) |
 | Antivirus | Inbound/outbound scanning, quarantine, executable attachment refusal |
 | Default SMTP route | Relay host and credentials |
 | Sending | Require `From` to match the sender (on) |
 | Privacy | Strip `X-*` and `User-Agent`; hide the client in `Received:` (on) |
+
+The phishing list is downloaded by the server alone (the last good copy is kept in
+`phishing-list.txt` in the data directory); the web client checks the hosts of a message's
+links against it through this server, so nothing about the mail reaches the list's publisher.
+Lists in hosts-file or Adblock format work too. Removing tracking parameters changes the links
+shown, quoted and forwarded by the web client; the stored message is unchanged.
 | Storage | Log retention (90 days), statistics retention (400 days) |
