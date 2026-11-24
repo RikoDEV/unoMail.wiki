@@ -26,13 +26,13 @@ and installed.
 
 | Example | Shows |
 | --- | --- |
-| [`plugins/hello-world`](https://github.com/RikoDEV/unoMail/blob/088b52fbbe3cfaea24561a9c5a941b7654f8f47e/docs/examples/plugins/hello-world) | A reader action and a notice |
-| [`plugins/word-count`](https://github.com/RikoDEV/unoMail/blob/088b52fbbe3cfaea24561a9c5a941b7654f8f47e/docs/examples/plugins/word-count) | Composer actions and a user setting |
-| [`plugins/notes-panel`](https://github.com/RikoDEV/unoMail/blob/088b52fbbe3cfaea24561a9c5a941b7654f8f47e/docs/examples/plugins/notes-panel) | A page of its own, a reader view, an item, per-user storage |
-| [`plugins/no-calendar`](https://github.com/RikoDEV/unoMail/blob/088b52fbbe3cfaea24561a9c5a941b7654f8f47e/docs/examples/plugins/no-calendar) | Hiding a built-in feature and adding a page in its place |
-| [`plugins/subject-tagger`](https://github.com/RikoDEV/unoMail/blob/088b52fbbe3cfaea24561a9c5a941b7654f8f47e/docs/examples/plugins/subject-tagger) | A server module in WebAssembly text: a mail hook, a route, an admin setting and an admin page |
-| [`plugins/cloud-files`](https://github.com/RikoDEV/unoMail/blob/088b52fbbe3cfaea24561a9c5a941b7654f8f47e/docs/examples/plugins/cloud-files) | A WebDAV cloud integration: an admin-chosen server, user credentials, saving attachments, attaching cloud files from a panel |
-| [`themes/solarized`](https://github.com/RikoDEV/unoMail/blob/088b52fbbe3cfaea24561a9c5a941b7654f8f47e/docs/examples/themes/solarized) | Colours, a background image, translucent parts, a gradient |
+| [`plugins/hello-world`](https://github.com/RikoDEV/unoMail/blob/5f2afbf684665235640d4378fe1ad8f6cf0bc528/docs/examples/plugins/hello-world) | A reader action and a notice |
+| [`plugins/word-count`](https://github.com/RikoDEV/unoMail/blob/5f2afbf684665235640d4378fe1ad8f6cf0bc528/docs/examples/plugins/word-count) | Composer actions and a user setting |
+| [`plugins/notes-panel`](https://github.com/RikoDEV/unoMail/blob/5f2afbf684665235640d4378fe1ad8f6cf0bc528/docs/examples/plugins/notes-panel) | A page of its own, a reader view, an item, per-user storage |
+| [`plugins/no-calendar`](https://github.com/RikoDEV/unoMail/blob/5f2afbf684665235640d4378fe1ad8f6cf0bc528/docs/examples/plugins/no-calendar) | Hiding a built-in feature and adding a page in its place |
+| [`plugins/subject-tagger`](https://github.com/RikoDEV/unoMail/blob/5f2afbf684665235640d4378fe1ad8f6cf0bc528/docs/examples/plugins/subject-tagger) | A server module in WebAssembly text: a mail hook, a route, an admin setting and an admin page |
+| [`plugins/cloud-files`](https://github.com/RikoDEV/unoMail/blob/5f2afbf684665235640d4378fe1ad8f6cf0bc528/docs/examples/plugins/cloud-files) | A WebDAV cloud integration: an admin-chosen server, user credentials, saving attachments, attaching cloud files from a panel |
+| [`themes/solarized`](https://github.com/RikoDEV/unoMail/blob/5f2afbf684665235640d4378fe1ad8f6cf0bc528/docs/examples/themes/solarized) | Colours, a background image, translucent parts, a gradient |
 
 ## Installing
 

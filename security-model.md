@@ -1,6 +1,6 @@
 # Security model
 
-Threat model: [Threat model](threat-model). Reporting vulnerabilities: [SECURITY.md](https://github.com/RikoDEV/unoMail/blob/088b52fbbe3cfaea24561a9c5a941b7654f8f47e/SECURITY.md).
+Threat model: [Threat model](threat-model). Reporting vulnerabilities: [SECURITY.md](https://github.com/RikoDEV/unoMail/blob/5f2afbf684665235640d4378fe1ad8f6cf0bc528/SECURITY.md).
 
 ## Authentication
 

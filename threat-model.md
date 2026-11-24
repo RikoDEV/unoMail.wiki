@@ -3,7 +3,7 @@
 What unoMail protects, who can reach it and how, the risks it accepts, and what an operator
 should check and do. The controls themselves are summarised in the
 [security model](security-model); configuration is in `server/src/config.rs`. To report a
-vulnerability, see the [security policy](https://github.com/RikoDEV/unoMail/blob/088b52fbbe3cfaea24561a9c5a941b7654f8f47e/SECURITY.md).
+vulnerability, see the [security policy](https://github.com/RikoDEV/unoMail/blob/5f2afbf684665235640d4378fe1ad8f6cf0bc528/SECURITY.md).
 
 ## 1. Assets
 
